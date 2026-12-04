@@ -35,7 +35,7 @@ __BEGIN_DECLS
 /*
  * Primary representation of a block of memory.
  */
-#if !defined(DARLING) && !defined(_LIB_DER_OIDS_H_)
+#ifndef DARLING
 // DERItem is already defined in libDER/oids.h
 typedef struct {
     DERByte        *DER_counted_by(length) data;

@@ -221,7 +221,6 @@ _kSecTrustRevocationReason
 _kSecTrustRevocationValidUntilDate
 
 _SecTrustAddToInputCertificates
-_SecTrustCopyCertificateChain
 _SecTrustCopyCustomAnchorCertificates
 _SecTrustCopyDetailedPropertiesAtIndex
 _SecTrustCopyExceptions
@@ -264,7 +263,6 @@ _SecTrustReportNetworkingAnalytics
 _SecTrustSerialize
 _SecTrustSetAnchorCertificates
 _SecTrustSetAnchorCertificatesOnly
-_SecTrustSetClientAuditToken
 _SecTrustSetExceptions
 _SecTrustSetKeychainsAllowed
 _SecTrustSetNeedsEvaluation
@@ -506,9 +504,7 @@ _SecCertificateCopyNormalizedIssuerContent
 _SecCertificateCopyNormalizedSubjectContent
 _SecCertificateCopyPreference
 _SecCertificateCopyPreferred
-#if !TARGET_CPU_ARM64
 _SecCertificateCopyPublicKey_ios
-#endif
 _SecCertificateCopyPublicKeySHA1DigestFromCertificateData
 _SecCertificateCopyShortDescription
 _SecCertificateCopySubjectComponent

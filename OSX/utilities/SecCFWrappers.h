@@ -1063,10 +1063,10 @@ static inline CF_RETURNS_RETAINED CFPropertyListRef CFPropertyListReadFromFile(C
 {
     CFPropertyListRef result = NULL;
     CFErrorRef error = NULL;
-    CFBooleanRef isRegularFile = NULL;
+    CFBooleanRef isRegularFile;
     if (!CFURLCopyResourcePropertyForKey(file, kCFURLIsRegularFileKey, &isRegularFile, &error)) {
         secinfo("plist", "file %@: %@", file, error);
-    } else if (isRegularFile && CFBooleanGetValue(isRegularFile)) {
+    } else if (CFBooleanGetValue(isRegularFile)) {
         CFReadStreamRef readStream = CFReadStreamCreateWithFile(kCFAllocatorDefault, file);
         if (readStream) {
             if (CFReadStreamOpen(readStream)) {
@@ -1079,7 +1079,6 @@ static inline CF_RETURNS_RETAINED CFPropertyListRef CFPropertyListReadFromFile(C
             CFRelease(readStream);
         }
     }
-    CFReleaseNull(isRegularFile);
     CFReleaseNull(error);
     
     return result;
